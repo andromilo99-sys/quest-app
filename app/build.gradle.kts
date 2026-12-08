@@ -29,6 +29,8 @@ android {
 }
 
 dependencies {
+    implementation("com.arthenica:ffmpeg-kit-full:6.0-2.LTS")
+
     val media3 = "1.5.1"
     implementation("androidx.media3:media3-transformer:$media3")
     implementation("androidx.media3:media3-effect:$media3")
