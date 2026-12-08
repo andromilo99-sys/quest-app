@@ -64,9 +64,9 @@ class QuestViewModel(private val app: Application) : AndroidViewModel(app) {
         state = ExportState.Running(0f)
         job = viewModelScope.launch {
             state = try {
-                val uri = Exporter(app).run(mode, video, audioUri, muteOriginal) {
-                    state = ExportState.Running(it)
-                }
+                val uri = Exporter(app).run(mode, video, audioUri, muteOriginal, onProgress = { p ->
+                    state = ExportState.Running(p)
+                })
                 ExportState.Done(uri)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
