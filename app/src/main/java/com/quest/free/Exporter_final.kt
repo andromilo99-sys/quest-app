@@ -12,7 +12,7 @@ put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
         return uri
     }
 
-    private suspend fun transform(
+    suspend fun export(
         mode: Mode,
         video: Uri,
         audio: Uri?,
