@@ -63,7 +63,7 @@ fun QuestApp(vm: QuestViewModel = viewModel()) {
 }
 
 @Composable
-private fun Home(vm: QuestViewModel) {
+private fun ColumnScope.Home(vm: QuestViewModel) {
     Text("What do you want to do?", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
     Spacer(Modifier.height(16.dp))
     ModeCard("🎵", "Edit / Add Audio", "Cut, add audio, mute original…", true) { vm.open(Screen.AUDIO) }
