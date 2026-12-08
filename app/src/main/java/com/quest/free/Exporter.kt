@@ -64,7 +64,7 @@ class Exporter(private val context: Context) {
         out: File,
         onProgress: (Float) -> Unit,
     ) = suspendCancellableCoroutine<Unit> { cont ->
-        val builder = Transformer.Builder(context).setHdrMode(Composition.HDR_MODE_KEEP_HDR)
+        val builder = Transformer.Builder(context)
         if (mode == Mode.ANTILAG) builder.setVideoMimeType(MimeTypes.VIDEO_H265)
 
         var poller: Job? = null
